@@ -32,11 +32,11 @@ Almacena los datos de los clientes B2B.
 | Columna               | Tipo           | Restricciones                   | Descripción                        |
 |-----------------------|----------------|----------------------------------|------------------------------------|
 | id                    | BIGINT UNSIGNED| PRIMARY KEY, AUTO_INCREMENT      | Identificador único                |
-| nombre                | BIGINT         | NOT NULL                        | Nombre comercial                   |
+| nombre                | VARCHAR         | NOT NULL                        | Nombre comercial                   |
 | rut                   | BIGINT         | NOT NULL                        | RUT o ID comercial                 |
-| direccion             | BIGINT         | NOT NULL                        | Dirección                          |
-| categoria             | BIGINT         | NOT NULL                        | Categoría (Regular/Preferencial)   |
-| contacto              | BIGINT         | NOT NULL                        | Contacto (nombre/correo)           |
+| direccion             | VARCAHR         | NOT NULL                        | Dirección                          |
+| categoria             | VARCHAR         | NOT NULL                        | Categoría (Regular/Preferencial)   |
+| contacto              | VARCHAR         | NOT NULL                        | Contacto (nombre/correo)           |
 | porcentaje de oferta  | BIGINT         |                                 | Porcentaje de descuento            |
 
 ---
@@ -70,8 +70,10 @@ Almacena los precios de oferta personalizados para cada cliente y camiseta.
 
 - Las restricciones UNIQUE en `preciodeoferta` sobre `id_camiseta` y `id_cliente` impiden que un cliente o camiseta tengan más de un precio de oferta asociado.
 - Los campos con espacios deben ser referenciados entre comillas invertidas (\`) en consultas SQL.
-- Los tipos de datos BIGINT para campos como `nombre`, `direccion`, etc., pueden ser ajustados a VARCHAR si se requiere almacenar texto.
+
 
 ---
-diseño de base de datos 
+
+## diseño de base de datos 
+
 ![image](https://github.com/user-attachments/assets/acf8cb08-ed45-451f-81bd-5768c501a590)
